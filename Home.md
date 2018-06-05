@@ -1,6 +1,7 @@
 Welcome to the react-apollo-form wiki!
 
 `ApolloForm` is based on the amazing Mozilla library [react-jsonschema-form](https://github.com/mozilla-services/react-jsonschema-form).
+
 Most of the questions regarding JSON Schema, validations or rendering are in [react-jsonschema-form documentation](https://github.com/mozilla-services/react-jsonschema-form)
 
 The following subjects are specific to `ApolloForm`:
