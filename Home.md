@@ -6,7 +6,7 @@ Most of the questions regarding JSON Schema, validations or rendering are in [re
 
 ---------------
 
-To get started more easily, please read [Understanding react jsonschema form form in 2 minutes
+To get started more easily, please read [Understanding "react-jsonschema-form" in 2 minutes
 ](https://github.com/wittydeveloper/react-apollo-form/wiki/Understanding-react-jsonschema-form-form-in-2-minutes)
 
 ---------------
