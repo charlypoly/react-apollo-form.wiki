@@ -96,7 +96,43 @@ const theme: ApolloFormConfigureTheme = {
 };
 ```
 
-**Now, our form is shiny**
+Just pass the `theme` to `configure` and pass `ErrorList` to your form `ui={}` prop.
+
+
+**Now, our form is shiny:**
 
 ![https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png](https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png)
+
+### Warning, note on `Field` overrides
+
+As seen in [Understanding "react jsonschema form" in 2 minutes
+](https://github.com/wittydeveloper/react-apollo-form/wiki/Understanding-%22react-jsonschema-form%22-in-2-minutes)), fields are responsible of instanciating a widget component if `ui:widget` is present in the field `uiSchema`.
+
+If you define a new `Field` component, remember to check if a `ui:widget` is specified.
+
+If so, just fallback to the original field component that will instanciate the widget properly.
+
+
+**Example**
+
+```ts
+import StringField from 'react-jsonschema-form/lib/components/fields/StringField';
+
+export const MyStringField = (props: FieldProps) => {
+    const uiSchema = props.uiSchema;
+    return (
+        // render original StringField if 'ui:widget'
+        uiSchema && uiSchema['ui:widget'] ?
+            <StringField {...props} /> :
+            <MyInput
+                type="text"
+                value={props.formData}
+                name={props.name}
+                onChange={props.onChange}
+            />
+    );
+};
+
+
+```
 
