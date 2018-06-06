@@ -1,6 +1,7 @@
 [react-jsonschema-form](https://github.com/mozilla-services/react-jsonschema-form) is a awesome library developed by Mozilla.
 
-Since, `react-apollo-form` is a "wrapper" around `react-jsonschema-form`, you'll need to understand the basics of the wrapper library to start building some forms.
+Since, `react-apollo-form` is a "wrapper" around `react-jsonschema-form`, 
+you'll need to understand the basics of the wrapped library to start building some forms.
 
 -------------
 
