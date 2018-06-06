@@ -135,3 +135,41 @@ type ApolloFormProps<MutationNamesType> = {
         <td>should the form run validation on user actions or on submit ? (<code>boolean</code>, default: <code>false</code>)</td>
     </tr>
 </table>
+
+### `Props.config` : `ApolloFormConfig`
+
+There is two config mode: 
+
+- form from mutation: `ApolloFormConfigMutation`
+- form from raw schema: `ApolloFormConfigManual`
+
+**ApolloFormConfigMutation**
+
+Given a mutation name and document, `ApolloForm` will fetch mutations `arguments` and "convert" them to form fields (as JSON Schema properties).
+
+`ApolloForm` will call `mutation.document` to save data on submit.
+
+```ts
+interface ApolloFormConfigMutation extends ApolloFormConfigBase {
+    mutation: {
+        name: string; // mutation name
+        document: DocumentNode; // mutation document
+        // apollo mutation options
+        variables?: object;
+        context?: object;
+        refetchQueries?: string[] | PureQueryOptions[] | RefetchQueriesProviderFn;
+    };
+}
+```
+
+
+**ApolloFormConfigManual**
+
+If your form is not linked directly to a mutation, you can switch to "manual mode" by passing a raw JSON Schema and a callback to `saveData` on submit.
+
+```ts
+interface ApolloFormConfigManual extends ApolloFormConfigBase {
+    schema: JSONSchema6;
+    saveData: (formData: any) => any;
+}
+```
