@@ -75,7 +75,7 @@ export const ApplicationForm = configure<ApolloFormMutationNames>({
 
 -----------------
 
-## Build your first form
+## Available props on Form Component
 
 We now have a fresh `<ApplicationForm>` form component.
 
@@ -173,3 +173,90 @@ interface ApolloFormConfigManual extends ApolloFormConfigBase {
     saveData: (formData: any) => any;
 }
 ```
+
+See "Build a form without mutation" for more information about "manual mode".
+
+### `Props.ui` : `UiSchema`
+
+The `ui` prop is directly forwarded to `react-jsonschema-form`, please look first the [UISchema Object documentation section](https://github.com/mozilla-services/react-jsonschema-form#the-uischema-object).
+
+`ApolloForm` add some features in `ui`: 
+
+```ts
+type ApolloFormUi = {
+    // default: false, should we display errors list at the top ?
+    showErrorsList?: boolean;
+    // default: true, should we display errors at field level ?
+    showErrorsInline?: boolean;
+    // you can provide a custom component to display error list
+    errorListComponent?: ErrorListComponent;
+};
+```
+
+----------------
+
+## Build your first form with `ApplicationForm`
+
+Suppose that you have the following GraphQL Schema:
+```graphql
+
+type Todo {
+    id: String!
+    name: String!
+    completed: Boolean
+}
+
+input TodoInputType {
+    name: String!
+    completed: Boolean
+}
+
+type Query {
+    todo(id: String!): Todo!
+    todos: [Todo!]!
+}
+
+type Mutation {
+    update_todo(id: String!, todo: TodoInputType!): Todo
+    create_todo(todo: TodoInputType!): Todo
+}
+
+```
+
+After running, the `react-apollo-form` script, we will have `type ApolloFormMutationNames = 'update_todo' | 'create_todo'` and a complete `apollo-form-json-schema.json` JSON Schema file.
+
+Let's build a form to create a `Todo`.
+
+
+```ts
+import * as React from 'react';
+import gql from 'graphql-tag';
+// ... import ApplicationForm, etc..
+
+const createTodoMutationDocument = gql`
+    mutation createTodo($todo: TodoInputType!) {
+        create_todo(todo: $todo) {
+            id
+        }
+    }
+`;
+
+const form = p => (
+    <ApplicationForm
+        title="Todo Form"
+        liveValidate={true}
+        config={{
+            mutation: {
+                name: 'create_todo',
+                document: createTodoMutationDocument
+            }
+        }}
+        data={{}}
+        ui={{}}
+     />
+);
+```
+
+And tadaaa 🎉 :
+
+![https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/getting-started-todo-form.png](https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/getting-started-todo-form.png)
