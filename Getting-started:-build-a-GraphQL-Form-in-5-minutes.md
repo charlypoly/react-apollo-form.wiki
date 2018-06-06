@@ -176,6 +176,25 @@ interface ApolloFormConfigManual extends ApolloFormConfigBase {
 
 See "Build a form without mutation" for more information about "manual mode".
 
+
+Both mode are share common properties from `ApolloFormConfigBase`:
+
+```ts
+type ApolloFormConfigBase = {
+    // form namespace (useful for i18n)
+    name?: string;
+    // ability to ignore specific fields, eg: ["user.id"]
+    ignoreFields?: string[];
+    // ability to set specific fields to required, eg: ["user.email"]
+    requiredFields?: string[];
+    // update a existing field config (merge, not override)
+    updateFields?: { [k: string]: object };
+    // update directly schema (merge, not override)
+    augment?: object;
+}
+```
+
+
 ### `Props.ui` : `UiSchema`
 
 The `ui` prop is directly forwarded to `react-jsonschema-form`, please look first the [UISchema Object documentation section](https://github.com/mozilla-services/react-jsonschema-form#the-uischema-object).
@@ -261,6 +280,8 @@ And tadaaa 🎉 :
 
 ![https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/getting-started-todo-form.png](https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/getting-started-todo-form.png)
 
+
+All validations are handled by `ApolloForm`, following the types and required arguments/properties exposed by the mutation.
 
 ***
 
