@@ -12,7 +12,7 @@ To get started more easily, please read [Getting started: build a GraphQL Form i
 
 The following subjects are specific to `ApolloForm`:
 
-- configure your "Form component"
+- [configure your "Form component"](https://github.com/wittydeveloper/react-apollo-form/wiki/configure-your-%22Form-component%22)
 - Theming
 - Build a form without mutation
 - [Add a form specific Widget (outside a theme)](https://github.com/wittydeveloper/react-apollo-form/wiki/Add-a-form-specific-Widget-(outside-a-theme))
