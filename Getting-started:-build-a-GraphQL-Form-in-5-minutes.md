@@ -19,10 +19,21 @@ then, add to your `package.json` `scripts` section:
 
 ## Generating "meta" files
 
+Just run `npm run react-apollo-form`.
+
+You should see 3 steps : "schema download", "mutations types generations", "json schema generation".
+
+If the commands do not finish with "Done.", please check:
+- that your GraphQL server is accessible (up and without authentication)
+- that your GraphQL server has 'introspection' enabled !
+- that the `outputDir` is writable
+
 
 -----------------
 
 ## Configuring a "Form component"
+
+
 
 -----------------
 
