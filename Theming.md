@@ -20,6 +20,8 @@ interface ApolloFormConfigureTheme {
 Theme allows you to override rendering of core components: fields, templates and renderers.
 Or add some custom widgets for complex properties or types.
 
+-------------------
+
 ## Build our custom theme with Semantic UI
 
 You will find all default `fields`, `templates` and `widgets` [`react-jsonschema-form` repo](https://github.com/mozilla-services/react-jsonschema-form/tree/master/src/components)
@@ -103,7 +105,9 @@ Just pass the `theme` to `configure` and pass `ErrorList` to your form `ui={}` p
 
 ![https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png](https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png)
 
-### Warning, note on `Field` overrides
+-------------------
+
+### ⚠️ Warning, note on `Field` overrides ⚠️
 
 As seen in [Understanding "react jsonschema form" in 2 minutes
 ](https://github.com/wittydeveloper/react-apollo-form/wiki/Understanding-%22react-jsonschema-form%22-in-2-minutes)), fields are responsible of instanciating a widget component if `ui:widget` is present in the field `uiSchema`.
