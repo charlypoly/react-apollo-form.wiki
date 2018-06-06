@@ -103,35 +103,35 @@ type ApolloFormProps<MutationNamesType> = {
         <th>Description</th>
     </tr>
     <tr>
-        <td>`data`</td>
+        <td><code>data</code></td>
         <td>initial data to fill the fields</td>
     </tr>
     <tr>
-        <td>`config`</td>
-        <td>There is two types of `config`, see below the table</td>
+        <td><code>config</code></td>
+        <td>There is two types of <code>config</code>, see below the table</td>
     </tr>
     <tr>
-        <td>`ui`</td>
-        <td>same as `react-jsonschema-form`, see below the table</td>
+        <td><code>ui</code></td>
+        <td>same as <code>react-jsonschema-form</code>, see below the table</td>
     </tr>
     <tr>
-        <td>`title`</td>
-        <td>Form title `(string)`</td>
+        <td><code>title</code></td>
+        <td>Form title (<code>string</code>)</td>
     </tr>
     <tr>
-        <td>`subtitle`</td>
-        <td>Form subtitle (`string`)</td>
+        <td><code>subtitle</code></td>
+        <td>Form subtitle (<code>string</code>)</td>
     </tr>
     <tr>
-        <td>`onSave`</td>
-        <td>callback after save (`(data: object) => void`)</td>
+        <td><code>onSave</code></td>
+        <td>callback after save (<code>(data: object) => void</code>)</td>
     </tr>
     <tr>
-        <td>`onCancel`</td>
-        <td>callback on cancel action (`() => void`)</td>
+        <td><code>onCancel</code></td>
+        <td>callback on cancel action (<code>() => void</code>)</td>
     </tr>
     <tr>
-        <td>`liveValidate`</td>
-        <td>should the form run validation on user actions or on submit ? (`boolean`, default: `false`)</td>
+        <td><code>liveValidate</code></td>
+        <td>should the form run validation on user actions or on submit ? (<code>boolean</code>, default: <code>false</code>)</td>
     </tr>
 </table>
