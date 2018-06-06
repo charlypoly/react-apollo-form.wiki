@@ -290,7 +290,7 @@ You just built your first form with `ApolloForm`.
 Please continue to the following articles to build nice and advanced forms: 
 
 
-- Theming
+- [Theming](https://github.com/wittydeveloper/react-apollo-form/wiki/Theming)
 - [Form rendering customisation](https://github.com/wittydeveloper/react-apollo-form/wiki/Form-Rendering-customisation-with-renderers)
 - [Conditional fields](https://github.com/wittydeveloper/react-apollo-form/wiki/Conditional-fields)
 - [Build a form without mutation](https://github.com/wittydeveloper/react-apollo-form/wiki/Build-a-form-without-mutation)
