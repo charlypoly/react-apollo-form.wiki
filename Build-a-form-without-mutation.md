@@ -8,7 +8,7 @@ interface ApolloFormConfigManual extends ApolloFormConfigBase {
 }
 ```
 
-I really advise you to use the `functional-json-schema` package to build a JSON Schema object "by hand".
+I really advise you to use the [`functional-json-schema`](https://github.com/wittydeveloper/functional-json-schema) package to build a JSON Schema object "by hand".
 
 ### Example:
 
