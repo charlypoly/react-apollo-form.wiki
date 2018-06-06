@@ -33,6 +33,36 @@ If the commands do not finish with "Done.", please check:
 
 ## Configuring a "Form component"
 
+`react-apollo-form` expose a `configure` function with the following options:
+
+```ts
+interface ApolloFormConfigureOptions {
+    client: ApolloClient<any>;
+    jsonSchema: JSONSchema6;
+    theme?: ApolloFormConfigureTheme;
+}
+```
+
+- `client` is necessary in order to call the mutation when a form submit
+- `jsonSchema` is necessary for extract mutation arguments as form fields
+- `theme` is optional (see "Theming")
+
+### Usage
+
+```ts
+import * as React from 'react';
+import { configure } from 'react-apollo-form';
+import { client } from './apollo'; // a file thats export a configured Apollo Client
+
+
+const jsonSchema = require('./core/apollo-form-json-schema.json');
+
+export const ApplicationForm = configure<ApolloFormMutationNames>({
+    // tslint:disable-next-line:no-any
+    client: client as any,
+    jsonSchema
+});
+```
 
 
 -----------------
