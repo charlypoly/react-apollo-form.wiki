@@ -96,3 +96,7 @@ const theme: ApolloFormConfigureTheme = {
 };
 ```
 
+**Now, our form is shiny**
+
+![https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png](https://s3.eu-west-2.amazonaws.com/github-oss/react-apollo-form/theming-semantic-ui.png)
+
