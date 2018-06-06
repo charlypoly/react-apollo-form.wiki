@@ -76,3 +76,21 @@ export const ApplicationForm = configure<ApolloFormMutationNames>({
 -----------------
 
 ## Build your first form
+
+We now have a fresh `<ApplicationForm>` form component.
+
+Here are the available props: 
+
+```ts
+type ApolloFormProps<MutationNamesType> = {
+    data: any;
+    config: ApolloFormConfig & { mutation?: { name: MutationNamesType } };
+    ui?: UiSchema & ApolloFormUi;
+    title?: string;
+    subTitle?: string;
+    onSave?: (data: object) => void;
+    onCancel?: () => void;
+    children?: React.SFC<ApolloRenderProps>;
+    liveValidate?: boolean;
+}
+```
