@@ -131,6 +131,10 @@ type ApolloFormProps<MutationNamesType> = {
         <td>callback on cancel action (<code>() => void</code>)</td>
     </tr>
     <tr>
+        <td><code>onChange</code></td>
+        <td>callback on form changes (<code>(data: object) => void</code>)</td>
+    </tr>
+    <tr>
         <td><code>liveValidate</code></td>
         <td>should the form run validation on user actions or on submit ? (<code>boolean</code>, default: <code>false</code>)</td>
     </tr>
