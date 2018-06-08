@@ -54,3 +54,38 @@ const ErrorList: ErrorListComponent = p => (
 ----------
 
 ## Inline Errors
+
+
+When passing `ui.showErrorsInline` at `true`, a `showErrorsInline` property will be accessible from `formContext`.
+
+This `formContext` is accessible in all `fields`, `templates` and `widgets` components, so you can implement yourself the errors rendering.
+
+**Example**
+
+```ts
+import * as React from 'react';
+import { FieldTemplateProps } from 'react-jsonschema-form';
+import { FormContext } from 'react-apollo-form';
+
+export const FieldTemplate = (props: FieldTemplateProps) => {
+    const { classNames, help, description, errors, children, rawErrors } = props;
+    const showErrorsInline = (props.formContext as FormContext).showErrorsInline;
+    return (
+        <div className={classNames}>
+                <div>
+                    {description}
+                    {children}
+                    {help}
+                    {
+                        errors && showErrorsInline && (
+                            <div className="errors">
+                                {errors}
+                            </div>
+                        )
+                    }
+                </div>
+        </div>
+    );
+};
+
+```
