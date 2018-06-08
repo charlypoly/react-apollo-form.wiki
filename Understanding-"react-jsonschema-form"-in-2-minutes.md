@@ -10,7 +10,7 @@ you'll need to understand the basics of the wrapped library to start building so
 
 JSON schema is just a standard based on JSON format to describe data.
 
-See http://json-schema.org/ for more examples.
+Please take a look to ["Understanding JSON Schema"](https://spacetelescope.github.io/understanding-json-schema/index.html) in order to understand it fully.
 
 
 -------------
