@@ -4,7 +4,7 @@ This properties is useful to update the form schema.
 
 **Example**
 
-```json
+```js
 {
    updateFields: {
       'user.phone_number': { pattern: '(^[0-9\+]{5,}$)|(^[a-zA-Z0-9]{0}$)' }
